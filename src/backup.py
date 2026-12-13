@@ -81,7 +81,11 @@ class Backuper:
             os.makedirs(self._temp_dir, exist_ok=True)
 
             db_dumpers = [
-                create_database_dumper(db_config, self._temp_dir)
+                create_database_dumper(
+                    db_config,
+                    self._temp_dir,
+                    self._mount_root,
+                )
                 for db_config in today_databases
             ]
             dump_paths: list[str | None] = [
