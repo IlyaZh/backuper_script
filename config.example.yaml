@@ -13,6 +13,12 @@ backup:
       dump_filename: "db_dump.sql"
       weekdays: ["mon", "wed", "fri"] # Optional: days of week to backup. If omitted, backups up every day.
 
+    - type: "sqlite"
+      enabled: false
+      db_path: "data/app.db" # Path relative to /host_data (or absolute path)
+      dump_filename: "app.db" # Optional: defaults to basename of db_path
+      weekdays: ["mon", "wed", "fri"] # Optional: days of week to backup. If omitted, backups up every day.
+
   targets:
     - path: "www"
       weekdays: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] # Optional: days of week to backup.
