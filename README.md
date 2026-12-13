@@ -1,6 +1,6 @@
 # backuper_script
 
-A lightweight backup utility for creating compressed archives of application files and optional MySQL database dumps, then uploading them to S3-compatible storage and sending Telegram notifications.
+A lightweight backup utility for creating compressed archives of application files and optional MySQL or SQLite database dumps, then uploading them to S3-compatible storage and sending Telegram notifications.
 
 ## Table of Contents
 
@@ -8,6 +8,7 @@ A lightweight backup utility for creating compressed archives of application fil
 - [Repository structure](#repository-structure)
 - [Requirements](#requirements)
 - [Configuration](#configuration)
+- [SQLite Backup Guide](docs/sqlite-backup.md)
 - [Environment variables](#environment-variables)
 - [Encryption](#encryption)
 - [Running locally](#running-locally)
@@ -19,7 +20,7 @@ A lightweight backup utility for creating compressed archives of application fil
 ## Features
 
 - Creates a `.tar.gz` archive containing configured target files/directories
-- Generates a MySQL dump when database backup is enabled
+- Generates MySQL dumps and consistent online SQLite backups (including WAL mode) when enabled
 - **Encrypts archives with AES-256** inside a `.7z` container when enabled
 - Uploads backups to an S3-compatible bucket (Cloudflare R2, MinIO, AWS S3, etc.)
 - Sends success/failure notifications to Telegram
@@ -69,6 +70,11 @@ backup:
       dump_filename: "db_dump.sql"
       weekdays: ["mon", "wed", "fri"] # Optional: days of week to backup. If omitted, backups up every day.
 
+    - type: "sqlite"
+      enabled: false
+      db_path: "data/app.db" # Path relative to /host_data (or absolute path)
+      dump_filename: "app.db" # Optional: defaults to basename of db_path
+
   targets:
     - path: "www"
       weekdays: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] # Optional: days of week to backup.
@@ -81,6 +87,8 @@ backup:
   encryption:
     enabled: false  # Set to true to enable archive encryption with 7z AES-256
 ```
+
+For detailed SQLite usage (WAL mode, multiple databases, volume mount permissions, and restore steps), see the [SQLite Backup Guide](docs/sqlite-backup.md).
 
 ### Important
 
